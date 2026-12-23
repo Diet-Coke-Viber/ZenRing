@@ -34,6 +34,11 @@ The full protocol is `core/arena.md`; this keeps its spine.
 8. **Implement only after `/*`.** Then test, inspect the diff, and report what
    changed, what was tested, and what is still uncertain.
 
+## Naming
+
+Every command can be renamed in the config (`commands:`), including the activation
+token, Death Battle and End Round. `-+` always works as the emergency exit.
+
 ## Footer
 
 End Arena replies with:

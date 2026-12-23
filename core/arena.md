@@ -48,6 +48,35 @@ See §11 for the persistence rules that make this reliable.
 Commands are recognized anywhere in a message, on their own line or embedded. `q<N>`
 must be `q` immediately followed by an integer (`q8`, `q12`, `q20`).
 
+### Custom commands
+
+Every command is a *slot* with one or more trigger phrases. A user can rename any
+slot to their own vocabulary (see `docs/custom-commands.md`):
+
+```
+on          activate Arena           default: -=-=-=, arena on
+off         deactivate Arena         default: -+
+build       authorize implementation  default: /*
+agents      set investigator count   default: q<N>
+deathbattle Death Battle             default: 123123123
+endround    End Round                default: qweqweqwe
+report      print/save the report     default: arena report
+footer      toggle the footer        default: footer on, footer off
+```
+
+Matching rules:
+
+- Aliases are case-insensitive and trimmed.
+- Multi-word aliases are allowed (`zenring on`, `end the arena`).
+- The longest matching alias wins; a message may contain several commands.
+- `<N>` is a placeholder for an integer (`q12`, `agents 12`, `#12`).
+- An alias may belong to only one slot. If two slots claim the same phrase, the
+  configuration is invalid and the defaults are used.
+- `-+` always ends Arena Mode, even if the `off` slot was renamed. This is a safety
+  fallback, not an override of the user's naming.
+- With `canonical: off`, only the configured aliases for a slot are accepted
+  (except `-+`).
+
 ## 4. Configuration
 
 Adapters may set defaults; the user can override them at any time.
@@ -60,6 +89,22 @@ arena:
   strict_persistence: on # on | off (see §11)
   tier: auto             # auto | 1 | 2 | 3 (see §5)
   report: on             # on | off
+
+commands:                # extra aliases per slot; defaults stay valid unless canonical: off
+  on:          ["zenring on"]
+  off:         ["stop arena"]
+  build:       ["go", "build it"]
+  agents:      ["agents <N>"]
+  deathbattle: ["duel", "fight"]
+  endround:    ["recheck"]
+  report:      ["zenring report"]
+  footer:      ["footer quiet"]
+
+canonical: on            # on | off  - keep the default commands accepted too
+
+labels:                  # optional display names for modes
+  deathbattle: "Duel"
+  endround: "Recheck"
 ```
 
 ## 5. Capability tiers
@@ -350,4 +395,5 @@ Never claim a fix is proven unless it was actually verified.
 - Structured finalist and Death Battle rubrics.
 - Arena Report artifact.
 - Configurable footer.
+- Custom command names and display labels (`commands`, `canonical`, `labels`).
 - Legacy OpenCode v2 preserved in `legacy/`.
