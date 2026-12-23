@@ -21,6 +21,20 @@ Every command is a slot. You add aliases per slot in the config block of
 
 ## Examples
 
+The defaults are what everyone gets for free: `123123123` = Death Battle,
+`qweqweqwe` = End Round, `q<N>` = agents, `/*` = build, `-+` = end. The config only
+matters if someone wants different words.
+
+### Replace just one command
+
+```yaml
+replace:
+  deathbattle: ["duel"]
+```
+
+Death Battle now answers to `duel` instead of `123123123`; every other default is
+untouched.
+
 ### Minimal: rename the two battle modes
 
 ```yaml
@@ -69,6 +83,8 @@ commands:
 
 - Case-insensitive, trimmed.
 - Multi-word aliases are fine: `zenring on`, `end the arena`.
+- `commands:` adds aliases; `replace:` swaps a command; `canonical: off` swaps all of
+  them at once.
 - The longest match wins. Several commands can appear in one message.
 - `<N>` is an integer placeholder, so `agents 12`, `q12`, and `#12` can coexist.
 - An alias may belong to only one slot. A collision makes the config invalid and the

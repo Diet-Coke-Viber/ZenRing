@@ -76,6 +76,8 @@ Matching rules:
   fallback, not an override of the user's naming.
 - With `canonical: off`, only the configured aliases for a slot are accepted
   (except `-+`).
+- `replace:` drops the defaults for the named slots only. Use it when someone wants
+  to swap one command but keep the rest.
 
 ## 4. Configuration
 
@@ -101,6 +103,9 @@ commands:                # extra aliases per slot; defaults stay valid unless ca
   footer:      ["footer quiet"]
 
 canonical: on            # on | off  - keep the default commands accepted too
+
+replace:                 # optional: drop defaults for these slots only
+  deathbattle: ["duel"]
 
 labels:                  # optional display names for modes
   deathbattle: "Duel"
