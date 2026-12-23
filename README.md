@@ -1,8 +1,8 @@
-# Arena Mode
+# ZenRing
 
-A prompt protocol that makes an AI agent investigate a hard problem like a team
-before it touches the code: many independent investigations, cross-examination,
-finalists, a human decision, then a verified implementation.
+ZenRing ships **Arena Mode**, a prompt protocol that makes an AI agent investigate a
+hard problem like a team before it touches the code: many independent investigations,
+cross-examination, finalists, a human decision, then a verified implementation.
 
 Works on any agent platform - OpenCode, Claude, Gemini, ChatGPT, Grok - and degrades
 gracefully from real parallel subagents down to a single web chat.
