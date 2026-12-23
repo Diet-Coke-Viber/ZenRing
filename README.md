@@ -65,6 +65,7 @@ core/arena-lite.md         one-page version
 docs/capability-tiers.md   how it adapts to agents vs sequential tools vs web chat
 docs/lenses-and-rubrics.md the lens deck, finalist rubric, Death Battle rubric
 docs/custom-commands.md   renaming commands and mode labels
+docs/usage.md             step-by-step guide for new users
 adapters/                  per-platform install snippets
 benchmarks/                how to measure whether Arena actually helps
 legacy/                    the original OpenCode-only v2 protocol
