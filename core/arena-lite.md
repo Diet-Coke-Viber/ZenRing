@@ -36,8 +36,9 @@ The full protocol is `core/arena.md`; this keeps its spine.
 
 ## Naming
 
-Every command can be renamed in the config (`commands:`), including the activation
-token, Death Battle and End Round. `-+` always works as the emergency exit.
+Every command can be renamed - type `commands` to list them all, `change X to Y` to
+rename one, `reset commands` to restore the defaults. `-+` always works as the
+emergency exit.
 
 ## Footer
 

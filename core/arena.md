@@ -44,6 +44,9 @@ See §11 for the persistence rules that make this reliable.
 | End Round    | `qweqweqwe` | Re-check round across all investigators / finalists. |
 | Report       | `arena report` | Produce (and save, if possible) the full Arena Report artifact. |
 | Footer       | `footer off` / `footer on` | Toggle the mandatory shortcut footer. |
+| Help         | `commands`  | List every command, its trigger(s) and what it does. |
+| Rename       | `rename <slot> to <alias>` / `change <old> to <new>` | Rename a command for the rest of the session. |
+| Reset        | `reset commands` | Restore the default command names. |
 
 Commands are recognized anywhere in a message, on their own line or embedded. `q<N>`
 must be `q` immediately followed by an integer (`q8`, `q12`, `q20`).
@@ -62,6 +65,9 @@ deathbattle Death Battle             default: 123123123
 endround    End Round                default: qweqweqwe
 report      print/save the report     default: arena report
 footer      toggle the footer        default: footer on, footer off
+help        list all commands        default: commands
+rename      rename a command         default: rename <slot> to <alias>, change <old> to <new>
+reset       restore defaults         default: reset commands
 ```
 
 Matching rules:
@@ -78,6 +84,21 @@ Matching rules:
   (except `-+`).
 - `replace:` drops the defaults for the named slots only. Use it when someone wants
   to swap one command but keep the rest.
+
+### Runtime reconfiguration
+
+The command list can also be edited inside a session:
+
+1. `commands` prints every slot, its current trigger(s), and what it does.
+2. `change <old> to <new>` or `rename <slot> to <alias>` applies the change for the
+   rest of the session and confirms it, e.g. `deathbattle: 123123123 -> duel (kept)`.
+3. Ambiguous requests ("change this to that") must be answered with the candidate
+   list, never guessed.
+4. Collisions are refused, naming the slot that already owns the alias.
+5. `reset commands` restores the defaults.
+
+Runtime renames are session-scoped. If the platform can write files, offer the
+matching YAML so the user can make the change permanent.
 
 ## 4. Configuration
 

@@ -97,6 +97,48 @@ commands:
 `labels:` only changes what is displayed (`DUEL`, `RECHECK`), never what is accepted.
 That way the trigger vocabulary and the report vocabulary can differ.
 
+## Changing commands at runtime
+
+The config file is not the only way. Inside a session:
+
+```
+> commands
+```
+
+prints the whole list:
+
+```
+on           -=-=-=, arena on          activate Arena
+off          -+                        end Arena
+build        /*                        authorize implementation
+agents       q<N>                      investigator count
+deathbattle  123123123                 Death Battle
+endround     qweqweqwe                 End Round re-check
+report       arena report              Arena Report
+footer       footer on / footer off    toggle footer
+help         commands                  this list
+rename       rename <slot> to <alias>  rename a command
+reset        reset commands            restore defaults
+```
+
+Then the person simply says what they want:
+
+```
+> change deathbattle to duel
+deathbattle: 123123123 -> duel (kept)
+```
+
+- `change <old> to <new>` works by trigger name.
+- `rename <slot> to <alias>` works by slot name.
+- If the request is ambiguous ("change this to that"), the agent lists the candidates
+  and asks which one - it never guesses.
+- If the new name already belongs to another slot, the change is refused and the
+  conflict is shown.
+- `reset commands` puts everything back.
+
+Runtime changes last for the session. If the platform can write files, the agent also
+offers the YAML to paste into the config to make it permanent.
+
 ## Where to put the config
 
 Same place as the protocol: the config block at the top of `core/arena.md`, or your
