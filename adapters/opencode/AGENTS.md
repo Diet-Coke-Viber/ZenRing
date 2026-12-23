@@ -11,12 +11,14 @@
 ```markdown
 ## Arena Mode
 
-Trigger: a message containing `-=-=-=` (or `arena on`).
+Trigger: a message containing `-=-=-=`, `arena on`, or a plain request like
+"use zenring", "launch zenring", "enter arena mode".
 
 When triggered:
-1. Read the full protocol at `~/.config/opencode/arena-mode-protocol.md`.
+1. Find and read the protocol (`core/arena.md` in the ZenRing repo, or
+   `~/.config/opencode/arena-mode-protocol.md`).
 2. It is the head constitution for the session while Arena Mode is active.
-3. Start with the `ARENA ACTIVE` response format from the protocol.
+3. Print the activation announcement and onboarding from the protocol, then continue.
 4. Do not require the protocol to be re-uploaded.
 
 Shortcuts:

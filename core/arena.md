@@ -25,7 +25,17 @@ tests. It is the reasoning process that happens *before* and *around* the code.
 
 ## 2. Activation and lifecycle
 
-- **Activation:** the user message contains `-=-=-=` (canonical) or `arena on`.
+- **Activation** happens when the user asks for it in any reasonable way:
+  - the token `-=-=-=` (canonical), or `arena on`
+  - natural language that names the mode and asks to enter, use, launch or start it:
+    "use zenring", "launch zenring", "find and enter zenring mode",
+    "can you enter arena mode", "start the arena", ...
+    Match the intent, not the exact wording.
+- **Discovery:** if the protocol is not in context but the request names ZenRing or
+  Arena Mode, look for `core/arena.md` in the workspace (or a `ZenRing/` folder).
+  Read it, then activate. If it cannot be found, ask the user for the path once.
+- **Onboarding:** on the first activation in a session, print the announcement and
+  onboarding block from §13.1, then continue with the user's task.
 - **Active:** Arena Mode stays active across new problems, model changes, app
   refreshes, long conversations, rejected solutions, and Death Battle / End Round
   rounds.
@@ -366,6 +376,36 @@ Implementation report (after `/*`) replaces the status line with:
 ```
 STATUS: IMPLEMENTED - <one-line summary>
 ```
+
+### 13.1 Activation announcement
+
+On the first activation in a session, print exactly:
+
+```
+ZenRing mode initialized, continue as you have been and things now run in Arena Mode.
+
+Commands
+  /*             authorize implementation of the chosen solution
+  -+             end Arena Mode (the only way out)
+  q<N>           set the number of investigators, e.g. q12
+  123123123      Death Battle between the finalists
+  qweqweqwe      End Round re-check
+  commands       list the commands again
+  change X to Y  rename a command for this session
+  reset commands restore the default names
+  footer off     hide the shortcut footer
+  arena report   print the Arena Report
+
+What to expect
+  1. Give me a task. I investigate it from N different angles first.
+  2. I cross-examine the results and eliminate weak solutions with evidence.
+  3. I present 1-2 finalists and wait for your decision.
+  4. Nothing is edited until you send /*.
+  5. After /* I implement, test, and report exactly what changed.
+```
+
+Print it once. Repeat it only when the user sends `commands`, or after
+`reset commands`.
 
 ## 14. Footer
 

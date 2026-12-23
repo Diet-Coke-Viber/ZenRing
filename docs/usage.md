@@ -1,14 +1,13 @@
 # Using ZenRing
 
 ZenRing is an instruction set, not software. There is nothing to install, compile or
-run. You give the instructions to an AI, and it changes how that AI works on hard
-problems.
+run. Clone the repo, open it in an AI agent, and ask for the mode by name.
 
 ## What you need
 
-- Any AI that can follow instructions: OpenCode, Claude, Gemini, ChatGPT, Grok, ...
-- A text editor.
-- Optional: git, to clone the repo.
+- An AI agent that can read files in a folder (OpenCode, Claude Code, Gemini CLI, ...)
+  or a web chat where you can paste text.
+- Optional: git, to clone.
 
 ## Step 1 - Get the files
 
@@ -18,67 +17,62 @@ git clone https://github.com/<you>/ZenRing.git
 
 or download the ZIP and unzip it.
 
-## Step 2 - Pick your adapter
+## Step 2 - Enter ZenRing
 
-| You use | Open this file | Your tier |
-|---|---|---|
-| OpenCode | `adapters/opencode/AGENTS.md` | 1 - real subagents |
-| Claude Code | `adapters/claude/CLAUDE.md` | 1 - real subagents |
-| Claude web | `core/arena-lite.md` | 3 - single context |
-| Gemini CLI | `adapters/gemini/GEMINI.md` | 2 - sequential tools |
-| Gemini web | `core/arena-lite.md` | 3 - single context |
-| ChatGPT | `adapters/chatgpt/instructions.md` | 2 or 3 |
-| Grok | `adapters/grok/system-prompt.md` | 3 - single context |
-
-Tiers are explained in `docs/capability-tiers.md`.
-
-## Step 3 - Install the snippet
-
-The adapter file tells you exactly where its snippet goes. In general:
-
-- **Agents with a project instructions file** (OpenCode, Claude Code, Gemini CLI):
-  paste the snippet into `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`, in the project or
-  globally. Keep `core/arena.md` somewhere the agent can read and point the snippet
-  at it.
-- **Web chats** (Claude, Gemini, ChatGPT, Grok): paste `core/arena-lite.md` into the
-  chat, a Project/Gem/GPT instruction box, or your custom instructions.
-
-Example for OpenCode:
-
-```markdown
-## Arena Mode
-Trigger: a message containing `-=-=-=`.
-When triggered, read `~/.config/opencode/arena-mode-protocol.md` and follow it.
-Shortcuts: /* build · -+ end · q<N> agents · 123123123 death battle · qweqweqwe end round
-```
-
-## Step 4 - Activate
-
-Send a message containing the activation token, ideally with a task:
+Open the ZenRing folder in your agent and just ask:
 
 ```
--=-=-= my login endpoint returns 500 under load, q8
+can you find and enter zenring mode?
 ```
 
-`q8` is optional: it sets 8 investigators for this task. Without it, ZenRing picks a
-sensible number for the problem's size.
-
-## Step 5 - Work through the Arena
+Any wording works: `use zenring`, `launch zenring`, `enter the arena mode`,
+`start arena`. The agent finds `core/arena.md` in the repo, reads it, and activates.
 
 You will see:
 
 ```
-ARENA ACTIVE
-Problem: ...
-Subagents: 8
-Tier: 1
-Phase 1 - N Independent Investigations
-Phase 2 - Cross-Examination
-Phase 3 - Final Two
+ZenRing mode initialized, continue as you have been and things now run in Arena Mode.
+
+Commands
+  /*             authorize implementation of the chosen solution
+  -+             end Arena Mode (the only way out)
+  q<N>           set the number of investigators, e.g. q12
+  123123123      Death Battle between the finalists
+  qweqweqwe      End Round re-check
+  commands       list the commands again
+  change X to Y  rename a command for this session
+  reset commands restore the default names
+  footer off     hide the shortcut footer
+  arena report   print the Arena Report
+
+What to expect
+  1. Give me a task. I investigate it from N different angles first.
+  2. I cross-examine the results and eliminate weak solutions with evidence.
+  3. I present 1-2 finalists and wait for your decision.
+  4. Nothing is edited until you send /*.
+  5. After /* I implement, test, and report exactly what changed.
+```
+
+That is the whole setup. The old token `-=-=-=` still works as a shortcut.
+
+## Step 3 - Give it a task
+
+```
+my login endpoint returns 500 under load, q8
+```
+
+`q8` is optional: it sets 8 investigators. Without it, ZenRing sizes the run to the
+problem.
+
+## Step 4 - Work through the Arena
+
+It investigates from different angles, cross-examines, and stops at:
+
+```
 STATUS: WAITING FOR USER DECISION
 ```
 
-At the decision point you can:
+At that point you can:
 
 - pick a finalist ("go with A")
 - ask questions about the evidence
@@ -87,12 +81,12 @@ At the decision point you can:
 - `q<N>` - change the investigator count for the next round
 - `/*` - authorize implementation of the chosen solution
 
-## Step 6 - Build
+## Step 5 - Build
 
 Send `/*`. ZenRing implements the chosen solution, tests it, inspects the diff, and
 reports what changed, what was tested and what is still uncertain.
 
-## Step 7 - End
+## Step 6 - End
 
 Send exactly:
 
@@ -102,7 +96,7 @@ Send exactly:
 
 That is the only thing that turns Arena Mode off.
 
-## Step 8 - Customize (optional)
+## Step 7 - Customize (optional)
 
 - `commands` - list every command
 - `change deathbattle to duel` - rename a command for the session
@@ -111,12 +105,27 @@ That is the only thing that turns Arena Mode off.
 - Or edit the config block in `core/arena.md` for permanent changes
   (`docs/custom-commands.md`).
 
+## No file access? Use an adapter
+
+Web chats cannot read the cloned repo, so paste the text instead:
+
+| You use | Paste this |
+|---|---|
+| Claude web | `core/arena-lite.md` in the chat or Project instructions |
+| Gemini web | `core/arena-lite.md` in a Gem |
+| ChatGPT | `core/arena-lite.md`, or a Custom GPT with `core/arena.md` uploaded |
+| Grok | `core/arena-lite.md` in the chat or custom instructions |
+
+Then say `use zenring` (or send `-=-=-=`) in the chat. Platform snippets are in
+`adapters/`.
+
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Nothing happens on `-=-=-=` | The instructions are not installed where the AI reads them. Check Step 3. |
+| It does not enter the mode | Make sure the agent can read the ZenRing folder, or paste the lite text. |
+| Nothing happens on `-=-=-=` | The protocol is not in context. Ask "use zenring" so it looks for the file. |
 | It is slow or expensive | Lower the investigator count: `q3` or `q5`. |
 | It keeps asking me to decide | That is the design. Choose a finalist and send `/*`. |
-| The chat has an instruction limit | Use `core/arena-lite.md` instead of the full spec. |
+| The chat has an instruction limit | Use `core/arena-lite.md`. |
 | It will not stop | Only `-+` ends it. That is intentional. |

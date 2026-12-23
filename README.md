@@ -21,12 +21,21 @@ Arena deliberately produces *disagreement first*:
 
 ## Quick start
 
-1. Pick your platform adapter from `adapters/`.
-2. Paste the snippet into the platform's instruction file (`AGENTS.md`,
-   `CLAUDE.md`, `GEMINI.md`, custom instructions, ...).
-3. Send a message containing `-=-=-=` to turn Arena on.
+The short version: **clone the repo, open the folder in your AI agent, and ask it.**
 
-That is it. No dependencies, no code.
+```
+can you find and enter zenring mode?
+```
+
+Any of these work: "use zenring", "launch zenring", "enter the arena mode". The agent
+finds `core/arena.md` in the repo, activates, and prints:
+
+> ZenRing mode initialized, continue as you have been and things now run in Arena Mode.
+
+...followed by the command list and what to expect. Full steps: `docs/usage.md`.
+
+For platforms without file access, use an adapter from `adapters/` and paste
+`core/arena-lite.md`. No dependencies, no code.
 
 ```
 -=-=-=   turn Arena on

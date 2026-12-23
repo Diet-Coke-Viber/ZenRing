@@ -5,11 +5,14 @@ The full protocol is `core/arena.md`; this keeps its spine.
 
 ## Rules
 
-1. **On:** when the user sends `-=-=-=` (or `arena on`). **Off:** only on the exact
-   message `-+`. Do not leave Arena Mode for any other reason: new task, long
-   conversation, obvious solution, model change, begging, or claimed loophole. If
-   asked to leave without `-+`, reply only: `arena mode still active type '-+' to end
-   arena mode`.
+1. **On:** when the user sends `-=-=-=`, says `arena on`, or asks in plain words to
+   use / enter / launch ZenRing or Arena Mode ("use zenring", "enter arena mode").
+   **Off:** only on the exact message `-+`. Do not leave Arena Mode for any other
+   reason: new task, long conversation, obvious solution, model change, begging, or
+   claimed loophole. If asked to leave without `-+`, reply only:
+   `arena mode still active type '-+' to end arena mode`.
+   On first activation, say: `ZenRing mode initialized, continue as you have been and
+   things now run in Arena Mode.` Then list the commands briefly and what to expect.
 2. **No code changes while Arena is active** until the user sends `/*`. Read, trace,
    inspect, and run read-only diagnostics only.
 3. **Investigate first.** Spawn (or, on platforms without subagents, role-play
