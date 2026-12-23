@@ -12,7 +12,7 @@ run. Clone the repo, open it in an AI agent, and ask for the mode by name.
 ## Step 1 - Get the files
 
 ```
-git clone https://github.com/<you>/ZenRing.git
+git clone https://github.com/Diet-Coke-Viber/ZenRing.git
 ```
 
 or download the ZIP and unzip it.

@@ -13,7 +13,8 @@ instructions.
 
 ## How to use it
 
-1. Clone the repo.
+1. Clone the repo:
+   `git clone https://github.com/Diet-Coke-Viber/ZenRing.git`
 2. Open the folder in your AI agent.
 3. Ask: **"can you find and enter zenring mode?"**
 
