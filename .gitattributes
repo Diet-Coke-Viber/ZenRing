@@ -1,0 +1,5 @@
+# Keep one line-ending convention across every platform.
+* text=auto eol=lf
+
+# Binary artifacts
+*.zip binary

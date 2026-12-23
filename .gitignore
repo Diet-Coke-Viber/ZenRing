@@ -1,0 +1,9 @@
+# Generated Arena reports
+arena-reports/
+
+# Release archives (packaged outside the repo)
+*.zip
+
+# OS junk
+.DS_Store
+Thumbs.db
