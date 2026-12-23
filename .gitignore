@@ -1,6 +1,9 @@
 # Generated Arena reports
 arena-reports/
 
+# Local Zenlo tooling / memory map - never package
+.zenlo/
+
 # Release archives (packaged outside the repo)
 *.zip
 
