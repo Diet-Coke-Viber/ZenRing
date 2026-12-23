@@ -27,6 +27,16 @@ That's it. It answers:
 If your AI can't read files (a normal web chat), paste `core/arena-lite.md` into the
 chat instead. Platform snippets live in `adapters/`.
 
+Or let the installer set it up:
+
+```powershell
+.\install\zenring.ps1        # Windows
+bash install/zenring.sh      # macOS / Linux
+```
+
+It finds your agent, writes the config block and copies the protocol. `-DryRun` shows
+what it would do. Details: `docs/install.md`.
+
 ## The commands
 
 | Type this | To do this |
@@ -57,6 +67,10 @@ Nothing is edited before step 6.
 - `core/arena.md` - the full rules
 - `core/arena-lite.md` - a short version for web chats
 - `adapters/` - setup snippets for each platform
+- `commands/` - `/zenring` slash commands
+- `skills/` - skill wrappers
+- `install/` - one-command installer (Windows / macOS / Linux)
+- `scripts/` - repo checks
 - `docs/` - guides (start with `docs/usage.md`)
 - `legacy/` - the original OpenCode-only version
 

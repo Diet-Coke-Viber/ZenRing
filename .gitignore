@@ -1,6 +1,9 @@
 # Generated Arena reports
 arena-reports/
 
+# Installed protocol copies
+.zenring/
+
 # Release archives (packaged outside the repo)
 *.zip
 
